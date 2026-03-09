@@ -1,0 +1,99 @@
+﻿@model EmpleadosDepartamento
+
+@section Scripts{
+    
+    <script>
+        $(document).ready(function (){
+            $("#cajadetallesdepartamento").load("/Hospital/_DepartamentoDetailsPartial?idDepartamento="+@Model.Departamento.IdDepartamento)
+            
+        })
+    </script>
+}
+
+<h1>
+    Empleados del departamento: @Model.Departamento.Nombre
+</h1>
+
+<br />
+<hr />
+<br />
+
+@{
+    int numRegistros = 0;
+    int posicion = 0;
+    int anterior = 0;
+    int siguiente = 0;
+    int idDepartamento = 0;
+    if (ViewData["NUMREGISTROS"] != null)
+    {
+        numRegistros = (int)ViewData["NUMREGISTROS"];
+        posicion = (int)ViewData["POSICION"];
+        anterior = posicion - 1;
+        siguiente = posicion + 1;
+        idDepartamento = (int)ViewData["IDDEPARTAMENTO"];
+    }
+}
+
+@if (Model != null)
+{
+
+    <div id="cajadetallesdepartamento" class="card" style="width: 18rem; margin-top: 2px; border: none">
+    </div>
+   <br />
+   <hr />
+   <br />
+    <ul class="list-group list-group-horizontal">
+        <li class="list-group-item">
+            <a asp-controller="Hospital" asp-action="DetallesDepartamento" 
+            asp-route-idDepartamento="@idDepartamento" asp-route-posicion="1">
+                Primero
+            </a>
+        </li>
+        @if (posicion > 1)
+        {
+            <li class="list-group-item">
+                <a asp-controller="Hospital" asp-action="DetallesDepartamento"
+                   asp-route-idDepartamento="@idDepartamento" asp-route-posicion="@anterior">
+                    Anterior
+                </a>
+            </li>
+        }
+        @if (posicion != numRegistros)
+        {
+            <li class="list-group-item">
+                <a asp-controller="Hospital" asp-action="DetallesDepartamento"
+                   asp-route-idDepartamento="@idDepartamento" asp-route-posicion="@siguiente">
+                    Siguiente
+                </a>
+            </li>
+        }
+       
+        <li class="list-group-item">
+            <a asp-controller="Hospital" asp-action="DetallesDepartamento"
+                asp-route-idDepartamento="@idDepartamento" asp-route-posicion="@numRegistros">
+                Último
+            </a>
+        </li>
+        
+    </ul>
+    <table class="table table-bordered">
+        <thead>
+            <th>ID</th>
+            <th>Apellido</th>
+            <th>Oficio</th>
+            <th>Salario</th>
+        </thead>
+        <tbody>
+            @foreach (Empleado empleado in Model.Empleados)
+            {
+                <tr>
+                    <td>@empleado.IdDepartamento</td>
+                    <td>@empleado.Apellido</td>
+                    <td>@empleado.Oficio</td>
+                    <td>@empleado.Salario €</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+}
